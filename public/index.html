@@ -4,26 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CustomerHub AI — Grow. Serve. Retain.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     :root {
-      --bg-top: #f7faff;
-      --bg-bottom: #e8effa;
       --surface: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --text-primary: #0b1528;
+      --text-secondary: #334155;
       --text-muted: #64748b;
-      --blue: #2563eb;
-      --blue-hover: #1d4ed8;
+      --blue-primary: #1d63ed;
+      --blue-dark: #1552cc;
+      --blue-icon: #1e4280;
       --blue-soft: #eff6ff;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border: #d8e1ee;
+      --border-light: #e7eef7;
+      --shadow-btn: 0 8px 20px rgba(29, 99, 237, 0.24);
     }
 
     html {
@@ -32,7 +36,8 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, #f1f6fd 55%, var(--bg-bottom) 100%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fbff;
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
     }
@@ -42,341 +47,424 @@
       color: inherit;
     }
 
-    /* Top Navbar */
+    button {
+      font-family: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 2px;
+    }
+
+    /* Main Page Shell */
+    .page-wrapper {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f9fbff 55%, #edf4ff 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar-wrap {
+      width: 100%;
+      position: relative;
+      z-index: 30;
+    }
+
     .navbar {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 18px 28px;
+      padding: 18px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      flex-shrink: 0;
     }
 
-    .brand-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 28px;
-      padding: 4px 6px;
-      background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-    }
-
-    .brand-bars span {
+    .brand-logo-svg {
+      width: 38px;
+      height: 36px;
       display: block;
-      width: 4px;
-      border-radius: 2px;
-      background: var(--blue);
+      flex-shrink: 0;
     }
 
-    .brand-bars span:nth-child(1) { height: 8px; opacity: 0.55; }
-    .brand-bars span:nth-child(2) { height: 13px; opacity: 0.8; }
-    .brand-bars span:nth-child(3) { height: 18px; }
-
-    .brand-text-wrap {
+    .brand-text {
       display: flex;
       flex-direction: column;
     }
 
     .brand-name {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
-      color: var(--blue-hover);
-      letter-spacing: -0.02em;
+      color: #0f172a;
+      letter-spacing: -0.025em;
       line-height: 1.1;
     }
 
     .brand-tagline {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: #334155;
       margin-top: 2px;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 30px;
     }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 26px;
+      font-size: 14.5px;
       font-weight: 500;
-      color: #334155;
+      color: #1e293b;
+    }
+
+    .nav-menu a {
+      padding: 4px 0;
+      transition: color 0.18s ease;
     }
 
     .nav-menu a:hover {
-      color: var(--blue);
+      color: var(--blue-primary);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 13px;
+      gap: 8px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
-      border: 1px solid transparent;
+      transition: all 0.18s ease;
       white-space: nowrap;
+      border: 1.5px solid transparent;
     }
 
     .btn-login {
-      background: var(--surface);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
+      padding: 9px 20px;
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
     }
 
     .btn-login:hover {
-      border-color: var(--blue);
-      color: var(--blue);
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+      background: #f8fbff;
     }
 
     .btn-primary {
-      background: var(--blue);
+      padding: 10px 22px;
+      background: linear-gradient(180deg, #256ef5 0%, #1757d6 100%);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+      box-shadow: var(--shadow-btn);
     }
 
     .btn-primary:hover {
-      background: var(--blue-hover);
+      background: linear-gradient(180deg, #1d63ed 0%, #1248b8 100%);
       transform: translateY(-1px);
-    }
-
-    .btn-demo {
-      background: var(--surface);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-      padding: 11px 18px;
-      font-size: 14px;
-    }
-
-    .btn-demo:hover {
-      border-color: #94a3b8;
-      background: #f8fafc;
+      box-shadow: 0 10px 24px rgba(29, 99, 237, 0.32);
     }
 
     .btn-trial {
-      padding: 11px 20px;
-      font-size: 14px;
+      padding: 13px 26px;
+      font-size: 15px;
+      border-radius: 11px;
     }
 
-    /* Hero Section */
-    .hero-section {
-      max-width: 1220px;
-      margin: 14px auto 0;
-      padding: 12px 28px 24px;
+    .btn-demo {
+      padding: 13px 24px;
+      font-size: 15px;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
+    .btn-demo:hover {
+      border-color: #475569;
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Hamburger */
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 18px 24px 22px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .mobile-nav-links a:hover {
+      color: var(--blue-primary);
+    }
+
+    .mobile-nav-actions {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 36px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-outer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Organic Soft-Blue Background Waves (Right Side) */
+    .hero-bg-waves {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-bg-waves svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      height: 100%;
+      min-width: 520px;
+    }
+
+    .hero-section {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 32px 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
       align-items: center;
     }
 
+    .hero-content {
+      padding: 16px 0 48px;
+    }
+
     .hero-title {
-      font-size: 52px;
+      font-size: clamp(36px, 4.2vw, 54px);
       line-height: 1.08;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       color: var(--text-primary);
       margin-bottom: 16px;
     }
 
     .hero-subtitle {
-      font-size: 17px;
-      line-height: 1.55;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.52;
       color: var(--text-secondary);
-      max-width: 500px;
-      margin-bottom: 22px;
+      max-width: 470px;
+      margin-bottom: 24px;
     }
 
     .feature-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-bottom: 28px;
+      gap: 12px;
+      margin-bottom: 32px;
     }
 
     .feature-list li {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 15px;
+      gap: 12px;
+      font-size: 15.5px;
       font-weight: 500;
       color: #1e293b;
     }
 
     .check-badge {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      background: var(--blue);
+      background: var(--blue-primary);
       color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(29, 99, 237, 0.28);
+    }
+
+    .check-badge svg {
+      width: 12px;
+      height: 12px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .hero-buttons {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    /* Hero Right Visual */
+    /* Hero Right Visual — Flush to Bottom, Aligned with Headline */
     .hero-visual {
-      position: relative;
+      align-self: end;
       display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-circle-bg {
-      width: 390px;
-      height: 390px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #dbeafe 0%, #bfdbfe 60%, #93c5fd 100%);
-      position: relative;
-      display: flex;
+      justify-content: flex-end;
       align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.14);
-      border: 6px solid rgba(255, 255, 255, 0.8);
+      position: relative;
     }
 
-    .hero-svg {
-      width: 340px;
-      height: 355px;
+    .hero-photo {
+      width: 100%;
+      max-width: 490px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: bottom right;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.1));
+    }
+
+    .hero-fallback-svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
       display: block;
     }
 
-    .floating-pill {
-      position: absolute;
+    /* ================= BOTTOM INDUSTRIES BAR ================= */
+    .industries-bar {
+      position: relative;
+      z-index: 10;
+      width: 100%;
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
     }
 
-    .pill-top-right {
-      top: 22px;
-      right: 8px;
-    }
-
-    .pill-top-right span {
-      display: block;
-      font-size: 11px;
-      color: #15803d;
-      font-weight: 700;
-    }
-
-    .pill-bottom-left {
-      bottom: 24px;
-      left: 6px;
-    }
-
-    .pill-bottom-left strong {
-      display: block;
-      font-size: 14px;
-      color: var(--blue-hover);
-    }
-
-    /* Bottom Industries Strip */
-    .industries-section {
+    .industries-inner {
       max-width: 1220px;
-      margin: 14px auto 0;
-      padding: 0 28px;
-    }
-
-    .industries-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin: 0 auto;
+      padding: 18px 32px;
       display: grid;
       grid-template-columns: repeat(7, 1fr) auto;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .industry-btn {
+    .industry-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 6px;
-      border-radius: 10px;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.15s ease;
+      gap: 7px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      color: var(--blue-icon);
+      transition: all 0.18s ease;
     }
 
-    .industry-btn:hover {
+    .industry-item:hover {
       background: var(--blue-soft);
-      color: var(--blue-hover);
+      transform: translateY(-2px);
     }
 
-    .industry-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .industry-item svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .industry-item span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      text-align: center;
     }
 
     .more-link {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
       text-align: center;
     }
 
     .more-link:hover {
-      color: var(--blue);
+      color: var(--blue-primary);
       background: var(--blue-soft);
     }
 
-    /* Demo Modal */
+    /* ================= DEMO MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 100;
     }
 
     .modal-backdrop.open {
@@ -386,11 +474,23 @@
     .modal-box {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 460px;
+      border-radius: 18px;
+      max-width: 480px;
       width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      animation: modalFade 0.18s ease-out;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .modal-header {
@@ -401,221 +501,412 @@
     }
 
     .modal-header h3 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
+      color: #0f172a;
     }
 
     .modal-close {
       background: #f1f5f9;
       border: none;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       font-size: 16px;
+      color: #334155;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
     }
 
-    /* Responsive */
-    @media (max-width: 980px) {
+    .modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    .modal-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #475569;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1060px) {
+      .nav-right-group {
+        gap: 20px;
+      }
+
       .nav-menu {
+        gap: 18px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-right-group {
         display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
       }
 
       .hero-section {
         grid-template-columns: 1fr;
         text-align: center;
+        padding-top: 12px;
       }
 
-      .hero-title {
-        font-size: 38px;
+      .hero-content {
+        padding: 10px 0 18px;
       }
 
       .hero-subtitle {
-        margin: 0 auto 22px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
-      .feature-list li {
-        justify-content: center;
+      .feature-list {
+        display: inline-flex;
+        text-align: left;
       }
 
       .hero-buttons {
         justify-content: center;
       }
 
-      .hero-circle-bg {
-        width: 310px;
-        height: 310px;
+      .hero-visual {
+        justify-content: center;
       }
 
-      .industries-card {
+      .hero-fallback-svg,
+      .hero-photo {
+        max-width: 360px;
+      }
+
+      .hero-bg-waves svg {
+        width: 115%;
+        right: -8%;
+        min-width: 0;
+        opacity: 0.72;
+      }
+
+      .industries-inner {
         grid-template-columns: repeat(4, 1fr);
+        padding: 16px 24px;
       }
     }
 
     @media (max-width: 560px) {
       .navbar {
-        padding: 14px 16px;
+        padding: 14px 18px;
       }
 
-      .hero-section,
-      .industries-section {
-        padding-left: 16px;
-        padding-right: 16px;
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .hero-section {
+        padding: 10px 18px 0;
       }
 
       .hero-title {
         font-size: 32px;
       }
 
-      .industries-card {
+      .feature-list li {
+        font-size: 14.5px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .industries-inner {
         grid-template-columns: repeat(2, 1fr);
+        padding: 14px 16px;
+        gap: 8px;
+      }
+
+      .mobile-nav-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Top Navigation Bar -->
-  <header class="navbar">
-    <a href="/" class="brand">
-      <div class="brand-bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="brand-text-wrap">
-        <span class="brand-name">CustomerHub AI</span>
-        <span class="brand-tagline">Grow. Serve. Retain.</span>
-      </div>
-    </a>
+  <div class="page-wrapper">
+    <!-- Top Navigation -->
+    <header class="navbar-wrap">
+      <div class="navbar">
+        <a href="/" class="brand" aria-label="CustomerHub AI Home">
+          <svg class="brand-logo-svg" viewBox="0 0 42 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoBlue" x1="0" y1="0" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <path d="M5 18C10 15 15 11.5 20.5 6.5" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M15.5 6H21.2V11.7" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="4" y="24" width="8.5" height="13" rx="2.2" fill="url(#logoBlue)" />
+            <rect x="16" y="16" width="8.5" height="21" rx="2.2" fill="url(#logoBlue)" />
+            <rect x="28" y="6" width="9" height="31" rx="2.2" fill="url(#logoBlue)" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">CustomerHub AI</span>
+            <span class="brand-tagline">Grow. Serve. Retain.</span>
+          </div>
+        </a>
 
-    <nav class="nav-menu" aria-label="Primary Navigation">
-      <a href="/">Home</a>
-      <a href="#features">Features</a>
-      <a href="/settings/">Pricing</a>
-      <a href="#industries">Industries</a>
-      <a href="/reviews/">Testimonials</a>
-    </nav>
+        <div class="nav-right-group">
+          <nav class="nav-menu" aria-label="Primary Navigation">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="/settings/">Pricing</a>
+            <a href="#industries">Industries</a>
+            <a href="/reviews/">Testimonials</a>
+          </nav>
 
-    <div class="nav-actions">
-      <a href="/overview/" class="btn btn-login">Login</a>
-      <a href="/overview/" class="btn btn-primary">Get Started Free</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <main>
-    <section class="hero-section" id="features">
-      <div>
-        <h1 class="hero-title">Never Miss a<br />Customer Again</h1>
-        <p class="hero-subtitle">
-          AI-powered customer operations hub for plumbers, restaurants, stores and more.
-        </p>
-
-        <ul class="feature-list">
-          <li><span class="check-badge">✓</span> Answer calls &amp; chats 24/7 with AI</li>
-          <li><span class="check-badge">✓</span> Capture and convert more leads</li>
-          <li><span class="check-badge">✓</span> Manage appointments &amp; follow-ups</li>
-          <li><span class="check-badge">✓</span> Grow your revenue effortlessly</li>
-        </ul>
-
-        <div class="hero-buttons">
-          <a href="/overview/" class="btn btn-primary btn-trial">Start Free Trial →</a>
-          <button type="button" class="btn btn-demo" id="open-demo-btn">Watch Demo ▶</button>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="floating-pill pill-top-right">
-          AI Voice Agent
-          <span>● Answering 24/7</span>
+          <div class="nav-actions">
+            <a href="/overview/" class="btn btn-login">Login</a>
+            <a href="/overview/" class="btn btn-primary">Get Started Free</a>
+          </div>
         </div>
 
-        <div class="hero-circle-bg">
-          <svg class="hero-svg" viewBox="0 0 340 355" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Service technician on phone call">
-            <!-- Shoulders & Overalls -->
-            <path d="M55 355C55 282 104 235 170 235C236 235 285 282 285 355H55Z" fill="#1e3a8a" />
-            <path d="M105 245L125 355H215L235 245" fill="#2563eb" />
-            <rect x="112" y="255" width="22" height="65" rx="4" fill="#1d4ed8" />
-            <rect x="206" y="255" width="22" height="65" rx="4" fill="#1d4ed8" />
-            <rect x="132" y="295" width="76" height="60" rx="6" fill="#1e40af" />
-            <!-- Neck & Head -->
-            <rect x="150" y="185" width="40" height="45" rx="16" fill="#eab388" />
-            <ellipse cx="170" cy="145" rx="46" ry="54" fill="#f3c29b" />
-            <!-- Friendly Smile & Eyes -->
-            <circle cx="154" cy="142" r="4" fill="#0f172a" />
-            <circle cx="186" cy="142" r="4" fill="#0f172a" />
-            <path d="M156 164C161 174 179 174 184 164" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Cap -->
-            <path d="M122 126C124 92 148 76 174 76C202 76 222 95 224 126H122Z" fill="#1d4ed8" />
-            <path d="M120 124H246C250 124 252 130 247 132L122 134L120 124Z" fill="#1e40af" />
-            <!-- Hand & Smartphone -->
-            <rect x="198" y="138" width="26" height="46" rx="6" fill="#0f172a" />
-            <rect x="201" y="142" width="20" height="38" rx="4" fill="#38bdf8" />
-            <circle cx="204" cy="176" r="14" fill="#f3c29b" />
+        <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="/">Home</a>
+          <a href="#features">Features</a>
+          <a href="/settings/">Pricing</a>
+          <a href="#industries">Industries</a>
+          <a href="/reviews/">Testimonials</a>
+        </nav>
+        <div class="mobile-nav-actions">
+          <a href="/overview/" class="btn btn-login">Login</a>
+          <a href="/overview/" class="btn btn-primary">Get Started Free</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero-outer" id="features">
+      <div class="hero-bg-waves" aria-hidden="true">
+        <svg viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax slice">
+          <defs>
+            <linearGradient id="waveLight" x1="120" y1="40" x2="760" y2="520" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.45" />
+            </linearGradient>
+            <linearGradient id="waveMid" x1="280" y1="90" x2="760" y2="520" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.38" />
+            </linearGradient>
+          </defs>
+          <path d="M180 520C105 430 110 305 205 230C285 168 355 110 455 62C555 15 670 15 760 40V520H180Z" fill="url(#waveLight)" />
+          <path d="M310 520C260 425 300 315 405 245C490 188 575 105 760 95V520H310Z" fill="url(#waveMid)" />
+        </svg>
+      </div>
+
+      <section class="hero-section">
+        <!-- Left Copy -->
+        <div class="hero-content">
+          <h1 class="hero-title">Never Miss a Customer<br />Again</h1>
+          <p class="hero-subtitle">
+            AI-powered customer operations hub for plumbers, restaurants, stores and more.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.8" /></svg>
+              </span>
+              <span>Answer calls & chats 24/7 with AI</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.8" /></svg>
+              </span>
+              <span>Capture and convert more leads</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.8" /></svg>
+              </span>
+              <span>Manage appointments & follow-ups</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.8" /></svg>
+              </span>
+              <span>Grow your revenue effortlessly</span>
+            </li>
+          </ul>
+
+          <div class="hero-buttons">
+            <a href="/overview/" class="btn btn-primary btn-trial">
+              <span>Start Free Trial</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-demo" id="open-demo-btn">
+              <span>Watch Demo</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="3,2 14,8 3,14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="hero-visual">
+          <img
+            src="/images/hero-technician.png"
+            alt="Smiling service technician answering a customer call"
+            class="hero-photo"
+            onerror="this.style.display='none'; document.getElementById('hero-svg-fallback').style.display='block';"
+          />
+
+          <svg id="hero-svg-fallback" class="hero-fallback-svg" style="display:none;" viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smiling service technician on phone">
+            <path d="M96 440C102 332 162 272 252 272C344 272 412 325 432 440H96Z" fill="#173063" />
+            <path d="M126 355C88 340 74 306 108 265L168 195L204 222L156 298L192 316L172 372L126 355Z" fill="#e8b48e" />
+            <path d="M114 348C128 300 156 278 198 282L182 378L114 348Z" fill="#1b3975" />
+            <path d="M180 282L196 440H364L382 288L340 278L318 336H236L214 278L180 282Z" fill="#214284" />
+            <rect x="206" y="280" width="26" height="90" rx="4" fill="#1b3770" />
+            <rect x="322" y="280" width="26" height="90" rx="4" fill="#1b3770" />
+            <rect x="208" y="346" width="22" height="12" rx="3" fill="#0f172a" />
+            <rect x="324" y="346" width="22" height="12" rx="3" fill="#0f172a" />
+            <rect x="228" y="352" width="102" height="58" rx="8" fill="#1e3c78" stroke="#3b5ea8" stroke-width="2" />
+            <rect x="242" y="206" width="52" height="72" rx="22" fill="#dfa47c" />
+            <ellipse cx="268" cy="158" rx="54" ry="64" fill="#ecc09c" />
+            <path d="M218 164C218 206 244 226 268 226C296 226 318 204 318 164C308 182 290 192 268 192C246 192 228 182 218 164Z" fill="#3a2820" opacity="0.88" />
+            <path d="M244 176C252 191 284 191 292 176H244Z" fill="#ffffff" />
+            <circle cx="248" cy="144" r="4.5" fill="#1e293b" />
+            <circle cx="286" cy="144" r="4.5" fill="#1e293b" />
+            <path d="M236 131C244 126 254 126 260 131" stroke="#3a2820" stroke-width="4" stroke-linecap="round" />
+            <path d="M274 131C282 126 292 126 298 131" stroke="#3a2820" stroke-width="4" stroke-linecap="round" />
+            <path d="M210 124C214 82 248 64 282 68C316 72 332 96 330 126L210 124Z" fill="#274785" />
+            <path d="M188 118C214 96 276 92 316 116L212 132C196 134 182 124 188 118Z" fill="#183264" />
+            <rect x="190" y="148" width="28" height="58" rx="6" transform="rotate(-12 190 148)" fill="#0f172a" />
+            <circle cx="188" cy="196" r="18" fill="#ecc09c" />
           </svg>
         </div>
+      </section>
+    </main>
 
-        <div class="floating-pill pill-bottom-left">
-          Missed Call Recovered
-          <strong>+$16,420 / mo</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Industry Bar -->
-    <section class="industries-section" id="industries">
-      <div class="industries-card">
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+    <!-- Bottom Industries Strip -->
+    <section class="industries-bar" id="industries" aria-label="Supported Industries">
+      <div class="industries-inner">
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.6 6.8a5.5 5.5 0 0 1-7.4 6.9l-7.1 7.1a2.1 2.1 0 0 1-3-3l7.1-7.1a5.5 5.5 0 0 1 6.9-7.4l-3.1 3.1 2.5 2.5 3.1-3.1z" />
+          </svg>
           <span>Plumbing</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.9" y1="4.9" x2="19.1" y2="19.1" />
+            <line x1="19.1" y1="4.9" x2="4.9" y2="19.1" />
+            <polyline points="9.5 4.5 12 7 14.5 4.5" />
+            <polyline points="9.5 19.5 12 17 14.5 19.5" />
+            <polyline points="4.5 9.5 7 12 4.5 14.5" />
+            <polyline points="19.5 9.5 17 12 19.5 14.5" />
+          </svg>
           <span>HVAC</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="13 2 3 14 11 14 10 22 21 10 13 10 13 2" />
+          </svg>
           <span>Electrical</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 3v7a3 3 0 0 0 6 0V3" />
+            <line x1="7" y1="3" x2="7" y2="21" />
+            <path d="M18 3v18" />
+            <path d="M18 3a4 4 0 0 0-3 4v4h3" />
+          </svg>
           <span>Restaurants</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h9.4a1.8 1.8 0 0 0 1.7-1.3L22 7H6.2" />
+          </svg>
           <span>Grocery</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" y1="4" x2="8.12" y2="15.88" /><line x1="14.47" y1="14.48" x2="20" y2="20" /><line x1="8.12" y1="8.12" x2="12" y2="12" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+            <line x1="8.12" y1="8.12" x2="12" y2="12" />
+          </svg>
           <span>Salons</span>
         </a>
 
-        <a href="/overview/" class="industry-btn">
-          <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg>
+        <a href="/overview/" class="industry-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17h14v-5l-2.3-4.6A2 2 0 0 0 14.9 6H9.1a2 2 0 0 0-1.8 1.4L5 12v5z" />
+            <path d="M3 14h18" />
+            <circle cx="7.5" cy="17.5" r="2" fill="currentColor" />
+            <circle cx="16.5" cy="17.5" r="2" fill="currentColor" />
+          </svg>
           <span>Auto Repair</span>
         </a>
 
-        <a href="/overview/" class="more-link">&amp; More</a>
+        <a href="/overview/" class="more-link">& More</a>
       </div>
     </section>
-  </main>
+  </div>
 
   <!-- Demo Preview Modal -->
   <div class="modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-title">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="demo-title">CustomerHub AI Live Walkthrough</h3>
-        <button type="button" class="modal-close" id="close-demo-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="close-demo-btn" aria-label="Close modal">✕</button>
       </div>
-      <p style="font-size: 14px; color: #475569; margin-bottom: 18px;">
-        Explore all 12 internal workspace modules—including Overview, CRM, Unified Inbox, Appointments, and AI Receptionist.
+      <p class="modal-desc">
+        Explore all 12 workspace modules—including Overview, CRM Customers, Unified Inbox, Appointments, Automation, and your 24/7 AI Receptionist.
       </p>
-      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+      <div class="modal-actions">
         <button type="button" class="btn btn-login" id="cancel-demo-btn">Close</button>
         <a href="/overview/" class="btn btn-primary">Open Dashboard →</a>
       </div>
@@ -623,16 +914,40 @@
   </div>
 
   <script>
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
     const demoModal = document.getElementById("demo-modal");
     const openDemoBtn = document.getElementById("open-demo-btn");
     const closeDemoBtn = document.getElementById("close-demo-btn");
     const cancelDemoBtn = document.getElementById("cancel-demo-btn");
 
+    const closeModal = () => demoModal.classList.remove("open");
+
     openDemoBtn.addEventListener("click", () => demoModal.classList.add("open"));
-    closeDemoBtn.addEventListener("click", () => demoModal.classList.remove("open"));
-    cancelDemoBtn.addEventListener("click", () => demoModal.classList.remove("open"));
+    closeDemoBtn.addEventListener("click", closeModal);
+    cancelDemoBtn.addEventListener("click", closeModal);
+
     demoModal.addEventListener("click", (e) => {
-      if (e.target === demoModal) demoModal.classList.remove("open");
+      if (e.target === demoModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && demoModal.classList.contains("open")) {
+        closeModal();
+      }
     });
   </script>
 </body>
