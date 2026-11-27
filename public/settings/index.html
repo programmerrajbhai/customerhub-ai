@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Billing — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .plan-box {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+
+    .plan-price-row strong {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue-hover);
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    @media (max-width: 960px) {
+      .settings-grid,
+      .form-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Sub Navigation Tabs -->
+      <div class="subtabs">
+        <button type="button" class="subtab active">General</button>
+        <button type="button" class="subtab">Team</button>
+        <button type="button" class="subtab">Billing</button>
+        <button type="button" class="subtab">Notifications</button>
+      </div>
+
+      <!-- Top Row: Account & Business Info + Billing & Plan -->
+      <section class="settings-grid">
+        <div class="card-panel">
+          <h3>Account &amp; Business Info</h3>
+
+          <div class="field">
+            <label for="biz-name">Business Name</label>
+            <input id="biz-name" type="text" class="input-box" value="Ahmed Business Co." />
+          </div>
+
+          <div class="form-2col">
+            <div class="field">
+              <label for="biz-owner">Owner Name</label>
+              <input id="biz-owner" type="text" class="input-box" value="Ahmed" />
+            </div>
+            <div class="field">
+              <label for="biz-phone">Business Phone</label>
+              <input id="biz-phone" type="text" class="input-box" value="+8801310100239" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="biz-email">Support Email</label>
+            <input id="biz-email" type="email" class="input-box" value="support@customerhub.ai" />
+          </div>
+
+          <button type="button" class="btn btn-primary" id="save-biz-btn">Save Changes</button>
+          <div class="status-note" id="biz-save-msg"></div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Billing &amp; Plan</h3>
+
+          <div class="plan-box">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 14px;">Current Plan: Pro Plan</strong>
+              <span class="tag tag-green">Active</span>
+            </div>
+            <div class="plan-price-row">
+              <strong>$299</strong>
+              <span style="font-size: 12px; color: var(--text-muted);">/month • Next billing: Dec 27, 2026</span>
+            </div>
+            <p style="font-size: 12px; color: #334155;">
+              Includes 24/7 AI Receptionist, Unlimited Unified Inbox, CRM &amp; Smart Workflows.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="alert('Plan upgrade options: Growth ($499/mo) or Enterprise.')">Upgrade Plan</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('Payment method: Visa ending in 4242.')">Manage Payment Method</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Team & Access + Notifications -->
+      <section class="settings-grid">
+        <div class="card-panel">
+          <h3>Team &amp; Access</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ahmed</strong><br /><span style="font-size:12px;color:var(--text-muted);">ahmed@business.co</span></td>
+                  <td><span class="tag tag-blue">Owner</span></td>
+                  <td><span class="tag tag-green">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Rafiul Hasan</strong><br /><span style="font-size:12px;color:var(--text-muted);">rafiul@business.co</span></td>
+                  <td><span class="tag tag-amber">Operations</span></td>
+                  <td><span class="tag tag-green">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Notifications</h3>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:13px;font-weight:700;">Missed Call SMS Alert</div>
+              <div style="font-size:12px;color:var(--text-muted);">Instant alert when AI handles a missed call</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:13px;font-weight:700;">New Appointment Booking</div>
+              <div style="font-size:12px;color:var(--text-muted);">Notify when a customer books a slot</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+            <div>
+              <div style="font-size:13px;font-weight:700;">Weekly Performance Summary</div>
+              <div style="font-size:12px;color:var(--text-muted);">Email digest of leads &amp; recovered revenue</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "settings",
+      "Settings & Billing",
+      "Manage account settings, team permissions, notifications & subscription"
+    );
+
+    document.getElementById("save-biz-btn").addEventListener("click", () => {
+      document.getElementById("biz-save-msg").textContent = "✓ Business settings saved.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Center — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .automation-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workflow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .workflow-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .workflow-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .workflow-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .workflow-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .flow-builder-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f5f9 100%);
+      text-align: center;
+    }
+
+    .flow-node {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flow-node.trigger {
+      border-color: #93c5fd;
+      background: var(--blue-soft);
+      color: var(--blue-hover);
+    }
+
+    .flow-node.end {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .flow-connector {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 8px 0;
+    }
+
+    @media (max-width: 980px) {
+      .automation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Sub Navigation Tabs -->
+      <div class="subtabs">
+        <button type="button" class="subtab active">Workflows</button>
+        <button type="button" class="subtab">Active (5)</button>
+        <button type="button" class="subtab">Paused (1)</button>
+        <button type="button" class="subtab">Templates</button>
+      </div>
+
+      <div class="automation-grid">
+        <!-- Left: Workflows List -->
+        <div class="card-panel">
+          <h3>Smart Workflows</h3>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">Missed Call Follow-up</div>
+              <div class="workflow-desc">Send SMS after missed calls • Active • 3 steps</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">Appointment Reminders</div>
+              <div class="workflow-desc">Remind customers 24h before • Active • 2 steps</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">New Lead Notification</div>
+              <div class="workflow-desc">Notify team instantly • Active • 2 steps</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">Customer Follow-up</div>
+              <div class="workflow-desc">Check in after service • Active • 2 steps</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">Review Request</div>
+              <div class="workflow-desc">Ask for a review after service • Active • 2 steps</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <div class="workflow-title">Birthday Offer</div>
+              <div class="workflow-desc">Send VIP discount voucher • Paused • 1 step</div>
+            </div>
+            <div class="workflow-controls">
+              <label class="switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Workflow Flow Preview -->
+        <div class="flow-builder-card">
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 14px;">Visual Workflow Flow</h3>
+
+          <div class="flow-node trigger">📞 Missed Call</div>
+          <div class="flow-connector">↓ Wait 1 hour</div>
+
+          <div class="flow-node">💬 Send SMS<br /><span style="font-size: 11px; font-weight: 500; color: var(--text-muted);">"Thanks for your call..."</span></div>
+          <div class="flow-connector">↓ Book Appointment</div>
+
+          <div class="flow-node end">✓ End</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "automation",
+      "Automation Center",
+      "Set up smart workflows to save time and never miss an opportunity",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'New workflow builder opened!\')">+ New Workflow</button>'
+    );
+  </script>
+</body>
+</html>

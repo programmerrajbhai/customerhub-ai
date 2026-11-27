@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .greeting-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .greeting-banner h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .greeting-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .growth-highlight {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .growth-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue-hover);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .growth-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .status-strip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .status-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-dot-green {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <div class="greeting-banner">
+        <div>
+          <h2>Good Morning, Ahmed!</h2>
+          <p>Here's how your business is doing today.</p>
+        </div>
+        <a href="/appointments/" class="btn btn-primary">+ New Appointment</a>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section class="kpi-row-4">
+        <div class="stat-box">
+          <div class="label">Total Leads</div>
+          <div class="value">2,480</div>
+          <div class="trend">↑ +24% vs last month</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Appointments</div>
+          <div class="value">892</div>
+          <div class="trend">↑ +29% vs last month</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Revenue</div>
+          <div class="value">$24,800</div>
+          <div class="trend">↑ +32% vs last month</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Reviews</div>
+          <div class="value">4.8 ★</div>
+          <div class="trend">↑ +12% vs last month</div>
+        </div>
+      </section>
+
+      <!-- Business Growth Chart + Highlight Card -->
+      <section class="grid-2-1">
+        <div class="card-panel">
+          <h3>Business Growth (Leads vs Revenue)</h3>
+          <div class="chart-bars">
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 42%;"></div>
+              <span class="chart-bar-label">Apr 1</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 58%;"></div>
+              <span class="chart-bar-label">Apr 8</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 66%;"></div>
+              <span class="chart-bar-label">Apr 15</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 82%;"></div>
+              <span class="chart-bar-label">Apr 22</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 96%;"></div>
+              <span class="chart-bar-label">Apr 30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="growth-highlight">
+          <span class="tag tag-blue" style="align-self: center;">Performance Pulse</span>
+          <div class="growth-number">+32%</div>
+          <div class="growth-sub">Growth vs last month</div>
+          <a href="/analytics/" class="btn btn-primary btn-sm" style="align-self: center;">View Details →</a>
+        </div>
+      </section>
+
+      <!-- Bottom Live Status Strip -->
+      <section class="status-strip-grid">
+        <div class="status-card">
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">
+              <span class="status-dot-green"></span>AI Receptionist Active
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">Answering calls &amp; booking jobs 24/7</div>
+          </div>
+          <a href="/ai-receptionist/" class="btn btn-outline btn-sm">Configure</a>
+        </div>
+
+        <div class="status-card">
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">3 Follow-ups Pending</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Don't miss new customer opportunities</div>
+          </div>
+          <a href="/inbox/" class="btn btn-primary btn-sm">View Leads →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "overview",
+      "Overview",
+      "Your business command center — real-time leads, bookings & revenue"
+    );
+  </script>
+</body>
+</html>

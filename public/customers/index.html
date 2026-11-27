@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers &amp; CRM — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .customer-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cust-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cust-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cust-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cust-email {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Top Summary KPIs -->
+      <section class="kpi-row-4">
+        <div class="stat-box">
+          <div class="label">Total Customers</div>
+          <div class="value">4,850</div>
+          <div class="trend">↑ +14% this month</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Repeat Customers</div>
+          <div class="value">1,240</div>
+          <div class="trend">↑ 25.5% repeat rate</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Satisfaction Rate</div>
+          <div class="value">92%</div>
+          <div class="trend">↑ +4% vs last quarter</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Growth</div>
+          <div class="value">+18%</div>
+          <div class="trend">↑ Net new accounts</div>
+        </div>
+      </section>
+
+      <!-- Search, Filter & Export Toolbar -->
+      <div class="toolbar-row">
+        <input
+          type="text"
+          id="customer-search"
+          class="search-box"
+          placeholder="Search customers by name or email..."
+        />
+        <div class="filter-group">
+          <select id="segment-filter" class="pill-select" aria-label="Filter Segment">
+            <option value="ALL">All Customers</option>
+            <option value="VIP">VIP</option>
+            <option value="Regular">Regular</option>
+            <option value="New">New</option>
+          </select>
+          <select class="pill-select" aria-label="Time Filter">
+            <option>All Time</option>
+            <option>Last 30 Days</option>
+            <option>This Year</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="export-btn">⬇ Export</button>
+        </div>
+      </div>
+
+      <!-- CRM Customer Table -->
+      <div class="card-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Last Visit</th>
+                <th>Service / Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="customer-table-body">
+              <tr data-segment="VIP">
+                <td>
+                  <div class="customer-cell">
+                    <span class="cust-avatar">SJ</span>
+                    <div class="cust-meta">
+                      <span class="cust-name">Sarah Johnson</span>
+                      <span class="cust-email">sarah@email.com • (555) 123-4667</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag tag-green">VIP • Recent Customer</span></td>
+                <td>Today</td>
+                <td>Emergency Plumbing &amp; Annual Check</td>
+                <td><a href="/inbox/" class="btn btn-outline btn-sm">View →</a></td>
+              </tr>
+
+              <tr data-segment="Regular">
+                <td>
+                  <div class="customer-cell">
+                    <span class="cust-avatar">MC</span>
+                    <div class="cust-meta">
+                      <span class="cust-name">Michael Chen</span>
+                      <span class="cust-email">michael@email.com • (555) 987-6543</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag tag-blue">Regular</span></td>
+                <td>2 days ago</td>
+                <td>AC Tune-Up &amp; Filter Replacement</td>
+                <td><a href="/inbox/" class="btn btn-outline btn-sm">View →</a></td>
+              </tr>
+
+              <tr data-segment="New">
+                <td>
+                  <div class="customer-cell">
+                    <span class="cust-avatar">ED</span>
+                    <div class="cust-meta">
+                      <span class="cust-name">Emily Davis</span>
+                      <span class="cust-email">emily@email.com • (555) 456-7890</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag tag-amber">New</span></td>
+                <td>3 days ago</td>
+                <td>Requested Quote for Kitchen Sink</td>
+                <td><a href="/inbox/" class="btn btn-outline btn-sm">View →</a></td>
+              </tr>
+
+              <tr data-segment="Regular">
+                <td>
+                  <div class="customer-cell">
+                    <span class="cust-avatar">DW</span>
+                    <div class="cust-meta">
+                      <span class="cust-name">David Wilson</span>
+                      <span class="cust-email">david@email.com • (555) 321-0987</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag tag-blue">Regular</span></td>
+                <td>1 week ago</td>
+                <td>Water Heater Inspection</td>
+                <td><a href="/inbox/" class="btn btn-outline btn-sm">View →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "customers",
+      "Customers & CRM",
+      "Manage your customers and grow your business",
+      '<a href="/appointments/" class="btn btn-primary btn-sm">+ Add Customer</a>'
+    );
+
+    const searchInput = document.getElementById("customer-search");
+    const segmentSelect = document.getElementById("segment-filter");
+    const rows = document.querySelectorAll("#customer-table-body tr");
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      const seg = segmentSelect.value;
+
+      rows.forEach((row) => {
+        const textMatch = row.textContent.toLowerCase().includes(query);
+        const segMatch = seg === "ALL" || row.dataset.segment === seg;
+        row.style.display = textMatch && segMatch ? "" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    segmentSelect.addEventListener("change", applyFilters);
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      alert("Customer CRM list exported (CSV ready).");
+    });
+  </script>
+</body>
+</html>

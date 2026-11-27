@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing &amp; SEO — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .seo-rank-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 6px;
+    }
+
+    .rank-big {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue-hover);
+    }
+
+    .traffic-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 6px 0 4px;
+    }
+
+    .social-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .social-stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .social-stat-card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 6px 0 2px;
+    }
+
+    .next-step-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 13px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .social-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Sub Navigation Tabs -->
+      <div class="subtabs">
+        <button type="button" class="subtab active">SEO</button>
+        <button type="button" class="subtab">Social Media</button>
+        <button type="button" class="subtab">Email Campaigns</button>
+        <button type="button" class="subtab">Local Listings</button>
+      </div>
+
+      <!-- Top Row: Google Rankings + Social Media Performance -->
+      <section class="grid-2">
+        <div class="card-panel">
+          <h3>Google Rankings</h3>
+          <div class="seo-rank-box">
+            <span class="rank-big">#1.8</span>
+            <span class="tag tag-green">↑ +12% Avg Position</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted);">
+            Top local keywords: "emergency plumber near me", "24/7 AC repair"
+          </p>
+        </div>
+
+        <div class="card-panel">
+          <h3>Social Media Performance</h3>
+          <div class="social-grid-3">
+            <div class="social-stat-card">
+              <span class="tag tag-blue">Facebook</span>
+              <strong>2.8K</strong>
+              <span class="trend" style="font-size: 12px; font-weight: 700; color: var(--green-text);">↑ +12%</span>
+            </div>
+
+            <div class="social-stat-card">
+              <span class="tag tag-amber">Instagram</span>
+              <strong>3.1K</strong>
+              <span class="trend" style="font-size: 12px; font-weight: 700; color: var(--green-text);">↑ +18%</span>
+            </div>
+
+            <div class="social-stat-card">
+              <span class="tag tag-green">Google</span>
+              <strong>1.2K</strong>
+              <span class="trend" style="font-size: 12px; font-weight: 700; color: var(--green-text);">↑ +20%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Website Traffic + Next Step Recommendation -->
+      <section class="grid-2">
+        <div class="card-panel">
+          <h3>Website Traffic</h3>
+          <div class="traffic-big">12.5K</div>
+          <span class="tag tag-green">↑ +35% vs last 30 days</span>
+          <div class="progress-track" style="margin-top: 12px;">
+            <div class="progress-fill" style="width: 78%;"></div>
+          </div>
+        </div>
+
+        <div class="next-step-banner">
+          <div>
+            <span class="tag tag-blue" style="margin-bottom: 6px;">Next Step</span>
+            <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">
+              Review your SEO recommendations to improve rankings.
+            </h3>
+            <p style="font-size: 12px; color: var(--text-muted);">
+              Add local service schema &amp; respond to 4 new Google Q&amp;As.
+            </p>
+          </div>
+          <a href="/analytics/" class="btn btn-primary btn-sm">View Report →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "marketing",
+      "Marketing & SEO",
+      "Grow your online presence and get more customers",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'New marketing campaign wizard ready!\')">+ New Campaign</button>'
+    );
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loyalty &amp; Rewards — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .loyalty-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .program-summary-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .program-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .program-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .program-stat span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .program-stat strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .reward-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .reward-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .reward-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reward-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      color: var(--blue-hover);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .phone-frame {
+      max-width: 310px;
+      margin: 0 auto;
+      background: #0f172a;
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.22);
+    }
+
+    .phone-screen {
+      background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 55%, #1e3a8a 100%);
+      border-radius: 24px;
+      padding: 24px 18px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .vip-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .vip-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .vip-offer-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-claim {
+      width: 100%;
+      background: #ffffff;
+      color: var(--blue-hover);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .loyalty-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <div class="loyalty-layout">
+        <!-- Left: Loyalty Program & Popular Rewards -->
+        <div>
+          <div class="program-summary-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 15px;">Loyalty Program</strong>
+              <span class="tag tag-green">● Active</span>
+            </div>
+
+            <div class="program-metrics">
+              <div class="program-stat">
+                <span>Total Members</span>
+                <strong>1,180</strong>
+              </div>
+              <div class="program-stat">
+                <span>Rewards Issued</span>
+                <strong>$3,240</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3>Popular Rewards</h3>
+
+            <div class="reward-row">
+              <div class="reward-left">
+                <span class="reward-icon">🏷️</span>
+                <span>10% Off Next Order</span>
+              </div>
+              <span class="tag tag-blue">Active</span>
+            </div>
+
+            <div class="reward-row">
+              <div class="reward-left">
+                <span class="reward-icon">🔧</span>
+                <span>Free Service Call</span>
+              </div>
+              <span class="tag tag-blue">Active</span>
+            </div>
+
+            <div class="reward-row">
+              <div class="reward-left">
+                <span class="reward-icon">💳</span>
+                <span>$10 Store Credit</span>
+              </div>
+              <span class="tag tag-green">Popular</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mobile VIP Customer Pass Mockup -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="vip-badge">★ VIP MEMBER PASS</div>
+              <div class="vip-title">You're a<br />VIP Customer!</div>
+              <p style="font-size: 12px; opacity: 0.9;">Thanks for trusting Ahmed Business Co.</p>
+
+              <div class="vip-offer-box">
+                Get 10% Off<br />your next order
+              </div>
+
+              <button type="button" class="btn-claim" id="claim-reward-btn">Claim Reward</button>
+              <div id="claim-feedback" style="margin-top: 10px; font-size: 12px; font-weight: 700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "loyalty",
+      "Loyalty & Rewards",
+      "Turn one-time customers into loyal fans",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'Create loyalty reward program modal ready!\')">+ Create Program</button>'
+    );
+
+    document.getElementById("claim-reward-btn").addEventListener("click", () => {
+      document.getElementById("claim-feedback").textContent = "✓ VIP Reward code unlocked!";
+    });
+  </script>
+</body>
+</html>

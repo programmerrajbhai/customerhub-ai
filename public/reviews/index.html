@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews &amp; Reputation — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .rep-top-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr 0.9fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .rating-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rating-score {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .stars-gold {
+      color: #f59e0b;
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin: 6px 0;
+    }
+
+    .quick-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      margin-bottom: 12px;
+    }
+
+    .review-item-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-author {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .review-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .rep-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Top Row: Rating Score + Review Trend + Quick Actions -->
+      <section class="rep-top-grid">
+        <div class="card-panel rating-hero">
+          <span class="tag tag-amber">Google Business Profile</span>
+          <div class="rating-score" style="margin-top: 8px;">4.8</div>
+          <div class="stars-gold">★★★★★</div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-muted);">(248 reviews)</div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Review Trend</h3>
+          <div class="chart-bars" style="height: 125px;">
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 52%;"></div>
+              <span class="chart-bar-label">Jun</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 64%;"></div>
+              <span class="chart-bar-label">Jul</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 75%;"></div>
+              <span class="chart-bar-label">Aug</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 86%;"></div>
+              <span class="chart-bar-label">Sep</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 92%;"></div>
+              <span class="chart-bar-label">Oct</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 100%;"></div>
+              <span class="chart-bar-label">Nov</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions-stack">
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('AI review reply draft generated!')">💬 Reply to Reviews</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('Review invite link copied to clipboard!')">🔗 Share Your Link</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="alert('Review widget preview ready!')">✨ Showcase Reviews</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Reviews Section -->
+      <section class="card-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+          <h3 style="margin-bottom: 0;">Recent Reviews</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="alert('Showing all 248 verified reviews.')">View All →</button>
+        </div>
+
+        <div class="review-item-card">
+          <div class="review-header">
+            <div>
+              <span class="review-author">Maria Lopez</span>
+              <span class="stars-gold" style="font-size: 13px; margin-left: 8px;">★★★★★</span>
+            </div>
+            <span class="review-meta">2 hours ago • Google</span>
+          </div>
+          <p style="font-size: 13px; color: #334155;">
+            "Excellent service! Highly recommend. Their AI receptionist booked my plumbing appointment in minutes and the tech arrived right on time."
+          </p>
+        </div>
+
+        <div class="review-item-card">
+          <div class="review-header">
+            <div>
+              <span class="review-author">Daniel Thompson</span>
+              <span class="stars-gold" style="font-size: 13px; margin-left: 8px;">★★★★★</span>
+            </div>
+            <span class="review-meta">Yesterday • Google</span>
+          </div>
+          <p style="font-size: 13px; color: #334155;">
+            "Fast response and super transparent pricing for our AC tune-up. Best local team around."
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "reviews",
+      "Reviews & Reputation",
+      "Build trust and attract more customers",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'SMS & Email review request campaign sent!\')">+ Request Reviews</button>'
+    );
+  </script>
+</body>
+</html>

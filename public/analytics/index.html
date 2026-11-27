@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .analytics-mid-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .service-bar-row {
+      margin-bottom: 12px;
+    }
+
+    .service-bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .opportunity-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .opportunity-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue-hover);
+      margin: 6px 0 4px;
+    }
+
+    .channel-spotlight {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .channel-badge-g {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-hover);
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 1024px) {
+      .analytics-mid-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Sub Navigation Tabs -->
+      <div class="subtabs">
+        <button type="button" class="subtab active">Overview</button>
+        <button type="button" class="subtab">Leads</button>
+        <button type="button" class="subtab">Sales</button>
+        <button type="button" class="subtab">Marketing</button>
+        <button type="button" class="subtab">Reviews</button>
+      </div>
+
+      <!-- 4 Top Metric Cards -->
+      <section class="kpi-row-4">
+        <div class="stat-box">
+          <div class="label">Total Leads</div>
+          <div class="value">2,480</div>
+          <div class="trend">↑ +22%</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Appointments</div>
+          <div class="value">1,820</div>
+          <div class="trend">↑ +28%</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Recovered Revenue</div>
+          <div class="value">$52,400</div>
+          <div class="trend">↑ +35%</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="label">Conversion Rate</div>
+          <div class="value">73%</div>
+          <div class="trend">↑ +12%</div>
+        </div>
+      </section>
+
+      <!-- Trend Chart + Lead Sources + Top Channel -->
+      <section class="analytics-mid-grid">
+        <div class="card-panel">
+          <h3>Lead &amp; Appointment Trend</h3>
+          <div class="chart-bars">
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 46%;"></div>
+              <span class="chart-bar-label">Apr 1</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 60%;"></div>
+              <span class="chart-bar-label">Apr 8</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 70%;"></div>
+              <span class="chart-bar-label">Apr 15</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 84%;"></div>
+              <span class="chart-bar-label">Apr 22</span>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-bar-fill" style="height: 96%;"></div>
+              <span class="chart-bar-label">Apr 30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Lead Sources</h3>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Website</span><span>42%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 42%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Phone</span><span>35%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 35%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Google</span><span>15%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Other</span><span>8%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 8%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card-panel channel-spotlight">
+          <span class="tag tag-blue">Top Performing Channel</span>
+          <div class="channel-badge-g">G</div>
+          <strong style="font-size: 16px;">Google</strong>
+          <span class="trend" style="font-size: 13px; font-weight: 800; color: var(--green-text); margin: 4px 0 8px;">↑ +45%</span>
+          <span style="font-size: 12px; color: var(--text-muted);">You're on track! Your business is growing.</span>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Top Services + Lost Opportunities Recovery -->
+      <section class="grid-2">
+        <div class="card-panel">
+          <h3>Top Services</h3>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Emergency Plumbing</span><span>38%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 38%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>HVAC Service</span><span>32%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 32%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Installations</span><span>20%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 20%;"></div></div>
+          </div>
+          <div class="service-bar-row">
+            <div class="service-bar-top"><span>Other Services</span><span>10%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 10%;"></div></div>
+          </div>
+        </div>
+
+        <div class="opportunity-card">
+          <div>
+            <span class="tag tag-green">Revenue Opportunity</span>
+            <div class="opportunity-amount">$18,750</div>
+            <p style="font-size: 13px; font-weight: 600; color: #1e293b;">
+              You recovered $18,750 in lost opportunities!
+            </p>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+              Automated missed-call SMS &amp; follow-ups converted warm leads automatically.
+            </p>
+          </div>
+          <div style="margin-top: 14px;">
+            <a href="/automation/" class="btn btn-primary btn-sm">View Details →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "analytics",
+      "Reports & Analytics",
+      "Track performance and measure growth",
+      '<button type="button" class="btn btn-outline btn-sm" id="export-report-btn">⬇ Export Report</button>'
+    );
+
+    document.getElementById("export-report-btn").addEventListener("click", () => {
+      alert("Analytics report exported successfully!");
+    });
+  </script>
+</body>
+</html>

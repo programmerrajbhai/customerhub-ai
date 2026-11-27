@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CustomerHub AI — Grow. Serve. Retain.</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    :root {
+      --bg-top: #f7faff;
+      --bg-bottom: #e8effa;
+      --surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #f1f6fd 55%, var(--bg-bottom) 100%);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 28px;
+      padding: 4px 6px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+    }
+
+    .brand-bars span {
+      display: block;
+      width: 4px;
+      border-radius: 2px;
+      background: var(--blue);
+    }
+
+    .brand-bars span:nth-child(1) { height: 8px; opacity: 0.55; }
+    .brand-bars span:nth-child(2) { height: 13px; opacity: 0.8; }
+    .brand-bars span:nth-child(3) { height: 18px; }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--blue-hover);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .nav-menu a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-login {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-login:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-demo {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      padding: 11px 18px;
+      font-size: 14px;
+    }
+
+    .btn-demo:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .btn-trial {
+      padding: 11px 20px;
+      font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      max-width: 1220px;
+      margin: 14px auto 0;
+      padding: 12px 28px 24px;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Right Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-circle-bg {
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #dbeafe 0%, #bfdbfe 60%, #93c5fd 100%);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.14);
+      border: 6px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-svg {
+      width: 340px;
+      height: 355px;
+      display: block;
+    }
+
+    .floating-pill {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pill-top-right {
+      top: 22px;
+      right: 8px;
+    }
+
+    .pill-top-right span {
+      display: block;
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .pill-bottom-left {
+      bottom: 24px;
+      left: 6px;
+    }
+
+    .pill-bottom-left strong {
+      display: block;
+      font-size: 14px;
+      color: var(--blue-hover);
+    }
+
+    /* Bottom Industries Strip */
+    .industries-section {
+      max-width: 1220px;
+      margin: 14px auto 0;
+      padding: 0 28px;
+    }
+
+    .industries-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .industry-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .industry-btn:hover {
+      background: var(--blue-soft);
+      color: var(--blue-hover);
+    }
+
+    .industry-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .more-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .more-link:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* Demo Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 38px;
+      }
+
+      .hero-subtitle {
+        margin: 0 auto 22px;
+      }
+
+      .feature-list li {
+        justify-content: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-circle-bg {
+        width: 310px;
+        height: 310px;
+      }
+
+      .industries-card {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        padding: 14px 16px;
+      }
+
+      .hero-section,
+      .industries-section {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .industries-card {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="brand-text-wrap">
+        <span class="brand-name">CustomerHub AI</span>
+        <span class="brand-tagline">Grow. Serve. Retain.</span>
+      </div>
+    </a>
+
+    <nav class="nav-menu" aria-label="Primary Navigation">
+      <a href="/">Home</a>
+      <a href="#features">Features</a>
+      <a href="/settings/">Pricing</a>
+      <a href="#industries">Industries</a>
+      <a href="/reviews/">Testimonials</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/overview/" class="btn btn-login">Login</a>
+      <a href="/overview/" class="btn btn-primary">Get Started Free</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section" id="features">
+      <div>
+        <h1 class="hero-title">Never Miss a<br />Customer Again</h1>
+        <p class="hero-subtitle">
+          AI-powered customer operations hub for plumbers, restaurants, stores and more.
+        </p>
+
+        <ul class="feature-list">
+          <li><span class="check-badge">✓</span> Answer calls &amp; chats 24/7 with AI</li>
+          <li><span class="check-badge">✓</span> Capture and convert more leads</li>
+          <li><span class="check-badge">✓</span> Manage appointments &amp; follow-ups</li>
+          <li><span class="check-badge">✓</span> Grow your revenue effortlessly</li>
+        </ul>
+
+        <div class="hero-buttons">
+          <a href="/overview/" class="btn btn-primary btn-trial">Start Free Trial →</a>
+          <button type="button" class="btn btn-demo" id="open-demo-btn">Watch Demo ▶</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-pill pill-top-right">
+          AI Voice Agent
+          <span>● Answering 24/7</span>
+        </div>
+
+        <div class="hero-circle-bg">
+          <svg class="hero-svg" viewBox="0 0 340 355" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Service technician on phone call">
+            <!-- Shoulders & Overalls -->
+            <path d="M55 355C55 282 104 235 170 235C236 235 285 282 285 355H55Z" fill="#1e3a8a" />
+            <path d="M105 245L125 355H215L235 245" fill="#2563eb" />
+            <rect x="112" y="255" width="22" height="65" rx="4" fill="#1d4ed8" />
+            <rect x="206" y="255" width="22" height="65" rx="4" fill="#1d4ed8" />
+            <rect x="132" y="295" width="76" height="60" rx="6" fill="#1e40af" />
+            <!-- Neck & Head -->
+            <rect x="150" y="185" width="40" height="45" rx="16" fill="#eab388" />
+            <ellipse cx="170" cy="145" rx="46" ry="54" fill="#f3c29b" />
+            <!-- Friendly Smile & Eyes -->
+            <circle cx="154" cy="142" r="4" fill="#0f172a" />
+            <circle cx="186" cy="142" r="4" fill="#0f172a" />
+            <path d="M156 164C161 174 179 174 184 164" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Cap -->
+            <path d="M122 126C124 92 148 76 174 76C202 76 222 95 224 126H122Z" fill="#1d4ed8" />
+            <path d="M120 124H246C250 124 252 130 247 132L122 134L120 124Z" fill="#1e40af" />
+            <!-- Hand & Smartphone -->
+            <rect x="198" y="138" width="26" height="46" rx="6" fill="#0f172a" />
+            <rect x="201" y="142" width="20" height="38" rx="4" fill="#38bdf8" />
+            <circle cx="204" cy="176" r="14" fill="#f3c29b" />
+          </svg>
+        </div>
+
+        <div class="floating-pill pill-bottom-left">
+          Missed Call Recovered
+          <strong>+$16,420 / mo</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Industry Bar -->
+    <section class="industries-section" id="industries">
+      <div class="industries-card">
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+          <span>Plumbing</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" /></svg>
+          <span>HVAC</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+          <span>Electrical</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>
+          <span>Restaurants</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+          <span>Grocery</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" y1="4" x2="8.12" y2="15.88" /><line x1="14.47" y1="14.48" x2="20" y2="20" /><line x1="8.12" y1="8.12" x2="12" y2="12" /></svg>
+          <span>Salons</span>
+        </a>
+
+        <a href="/overview/" class="industry-btn">
+          <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg>
+          <span>Auto Repair</span>
+        </a>
+
+        <a href="/overview/" class="more-link">&amp; More</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Demo Preview Modal -->
+  <div class="modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="demo-title">CustomerHub AI Live Walkthrough</h3>
+        <button type="button" class="modal-close" id="close-demo-btn" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size: 14px; color: #475569; margin-bottom: 18px;">
+        Explore all 12 internal workspace modules—including Overview, CRM, Unified Inbox, Appointments, and AI Receptionist.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-login" id="cancel-demo-btn">Close</button>
+        <a href="/overview/" class="btn btn-primary">Open Dashboard →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const demoModal = document.getElementById("demo-modal");
+    const openDemoBtn = document.getElementById("open-demo-btn");
+    const closeDemoBtn = document.getElementById("close-demo-btn");
+    const cancelDemoBtn = document.getElementById("cancel-demo-btn");
+
+    openDemoBtn.addEventListener("click", () => demoModal.classList.add("open"));
+    closeDemoBtn.addEventListener("click", () => demoModal.classList.remove("open"));
+    cancelDemoBtn.addEventListener("click", () => demoModal.classList.remove("open"));
+    demoModal.addEventListener("click", (e) => {
+      if (e.target === demoModal) demoModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

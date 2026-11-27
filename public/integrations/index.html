@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrations — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .integrations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .app-tile {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.16s ease;
+    }
+
+    .app-tile:hover {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .app-logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .app-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .custom-int-banner {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .integrations-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .integrations-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Category Filter Tabs -->
+      <div class="subtabs" id="cat-tabs">
+        <button type="button" class="subtab active" data-cat="ALL">All Integrations</button>
+        <button type="button" class="subtab" data-cat="Communication">Communication</button>
+        <button type="button" class="subtab" data-cat="Productivity">Productivity</button>
+        <button type="button" class="subtab" data-cat="Payments">Payments</button>
+      </div>
+
+      <!-- Integrations Grid -->
+      <section class="integrations-grid" id="integrations-list">
+        <div class="app-tile" data-cat="Communication">
+          <div>
+            <div class="app-logo-badge" style="background:#fee2e2;color:#b91c1c;">Tw</div>
+            <div class="app-title">Twilio</div>
+            <div class="app-desc">Phone System &amp; SMS Voice</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-green">● Connected</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('Twilio settings opened.')">Configure</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Productivity">
+          <div>
+            <div class="app-logo-badge" style="background:#dbeafe;color:#1d4ed8;">27</div>
+            <div class="app-title">Google Calendar</div>
+            <div class="app-desc">Two-way appointment sync</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-green">● Connected</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('Google Calendar sync active.')">Configure</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Payments">
+          <div>
+            <div class="app-logo-badge" style="background:#e0e7ff;color:#4338ca;">S</div>
+            <div class="app-title">Stripe</div>
+            <div class="app-desc">Invoices, deposits &amp; payments</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-green">● Connected</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="alert('Stripe payout settings opened.')">Configure</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Payments">
+          <div>
+            <div class="app-logo-badge" style="background:#f1f5f9;color:#0f172a;">■</div>
+            <div class="app-title">Square Payments</div>
+            <div class="app-desc">In-person POS &amp; card checkout</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-blue">Available</span>
+            <button type="button" class="btn btn-primary btn-sm connect-btn">Connect</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Productivity">
+          <div>
+            <div class="app-logo-badge" style="background:#fef3c7;color:#b45309;">GW</div>
+            <div class="app-title">Google Workspace</div>
+            <div class="app-desc">Gmail, Contacts &amp; Drive sync</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-blue">Available</span>
+            <button type="button" class="btn btn-primary btn-sm connect-btn">Connect</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Communication">
+          <div>
+            <div class="app-logo-badge" style="background:#fce7f3;color:#be185d;">FB</div>
+            <div class="app-title">Facebook &amp; Instagram</div>
+            <div class="app-desc">Social DMs &amp; lead capture</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-blue">Available</span>
+            <button type="button" class="btn btn-primary btn-sm connect-btn">Connect</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Productivity">
+          <div>
+            <div class="app-logo-badge" style="background:#dcfce7;color:#15803d;">qb</div>
+            <div class="app-title">QuickBooks</div>
+            <div class="app-desc">Accounting &amp; ledger export</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-blue">Available</span>
+            <button type="button" class="btn btn-primary btn-sm connect-btn">Connect</button>
+          </div>
+        </div>
+
+        <div class="app-tile" data-cat="Payments">
+          <div>
+            <div class="app-logo-badge" style="background:#ecfdf5;color:#047857;">S</div>
+            <div class="app-title">Shopify</div>
+            <div class="app-desc">Orders &amp; customer profiles</div>
+          </div>
+          <div class="app-footer">
+            <span class="tag tag-blue">Available</span>
+            <button type="button" class="btn btn-primary btn-sm connect-btn">Connect</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Integration Support Banner -->
+      <section class="custom-int-banner">
+        <div>
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 3px;">Need a custom integration?</h3>
+          <p style="font-size: 12px; color: var(--text-muted);">
+            Our team can help you connect other tools, webhooks, or custom APIs.
+          </p>
+        </div>
+        <a href="/settings/" class="btn btn-primary btn-sm">Contact Support</a>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "integrations",
+      "Integrations",
+      "Connect your favorite tools and grow your business",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'Connect custom webhook or API modal ready!\')">+ Connect App</button>'
+    );
+
+    const catTabs = document.querySelectorAll("#cat-tabs .subtab");
+    const tiles = document.querySelectorAll("#integrations-list .app-tile");
+
+    catTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        catTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const cat = tab.dataset.cat;
+        tiles.forEach((tile) => {
+          tile.style.display = cat === "ALL" || tile.dataset.cat === cat ? "" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".connect-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const badge = btn.parentElement.querySelector(".tag");
+        badge.className = "tag tag-green";
+        badge.textContent = "● Connected";
+        btn.className = "btn btn-outline btn-sm";
+        btn.textContent = "Configure";
+      });
+    });
+  </script>
+</body>
+</html>

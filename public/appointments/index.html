@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments &amp; Orders — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cal-month-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 75px repeat(7, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .grid-corner,
+    .day-col-header,
+    .time-slot-label,
+    .slot-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+    }
+
+    .grid-corner {
+      background: var(--bg-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .day-col-header {
+      background: var(--bg-soft);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .day-num {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .time-slot-label {
+      background: var(--bg-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .slot-cell {
+      min-height: 76px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .booking-chip {
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 600;
+      border-left: 3px solid var(--blue);
+      background: var(--blue-soft);
+      color: #0f172a;
+    }
+
+    .booking-chip.green {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+    }
+
+    .booking-chip.purple {
+      background: var(--purple-soft);
+      border-left-color: var(--purple);
+    }
+
+    .upcoming-sidebar-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      background: var(--bg-soft);
+      margin-top: 16px;
+    }
+
+    .upcoming-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .schedule-grid {
+        grid-template-columns: 60px repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <!-- Calendar / List / Upcoming Sub-tabs -->
+      <div class="subtabs" id="view-switch">
+        <button type="button" class="subtab active" data-mode="calendar">Calendar</button>
+        <button type="button" class="subtab" data-mode="list">List</button>
+        <button type="button" class="subtab" data-mode="upcoming">Upcoming</button>
+      </div>
+
+      <div id="calendar-view">
+        <div class="cal-toolbar">
+          <div class="cal-nav-group">
+            <button type="button" class="btn btn-outline btn-sm">‹</button>
+            <span class="cal-month-label">April 2025</span>
+            <button type="button" class="btn btn-outline btn-sm">›</button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <span class="tag tag-blue">Month</span>
+            <span class="tag tag-green">Week</span>
+            <span class="tag tag-amber">Day</span>
+          </div>
+        </div>
+
+        <div class="schedule-grid">
+          <div class="grid-corner">Time</div>
+          <div class="day-col-header">Sun<span class="day-num">20</span></div>
+          <div class="day-col-header">Mon<span class="day-num">21</span></div>
+          <div class="day-col-header">Tue<span class="day-num">22</span></div>
+          <div class="day-col-header">Wed<span class="day-num">23</span></div>
+          <div class="day-col-header">Thu<span class="day-num">24</span></div>
+          <div class="day-col-header">Fri<span class="day-num">25</span></div>
+          <div class="day-col-header">Sat<span class="day-num">26</span></div>
+
+          <!-- 9 AM Row -->
+          <div class="time-slot-label">9 AM</div>
+          <div class="slot-cell">
+            <div class="booking-chip">
+              <strong>John Smith</strong><br />Plumbing • 9:00 AM
+            </div>
+          </div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell">
+            <div class="booking-chip green">
+              <strong>Emily Clark</strong><br />Estimate • 9:30 AM
+            </div>
+          </div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+
+          <!-- 10 AM Row -->
+          <div class="time-slot-label">10 AM</div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell">
+            <div class="booking-chip green">
+              <strong>Sarah Davis</strong><br />AC Service • 10:30 AM
+            </div>
+          </div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+
+          <!-- 11 AM Row -->
+          <div class="time-slot-label">11 AM</div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell">
+            <div class="booking-chip purple">
+              <strong>Mike Wilson</strong><br />Repair • 11:30 AM
+            </div>
+          </div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+          <div class="slot-cell"></div>
+        </div>
+      </div>
+
+      <!-- Upcoming / List Appointments -->
+      <div class="upcoming-sidebar-card" id="upcoming-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 15px; font-weight: 800;">Today's Schedule • Confirmed Bookings</h3>
+          <span class="tag tag-green">3 Confirmed</span>
+        </div>
+
+        <div class="upcoming-item">
+          <div>
+            <strong>9:00 AM — AC Service</strong>
+            <div style="font-size: 12px; color: var(--text-muted);">Michael Carter • Residential HVAC</div>
+          </div>
+          <span class="tag tag-green">Confirmed</span>
+        </div>
+
+        <div class="upcoming-item">
+          <div>
+            <strong>11:30 AM — Plumbing Repair</strong>
+            <div style="font-size: 12px; color: var(--text-muted);">Sarah Johnson • Pipe Leak Fix</div>
+          </div>
+          <span class="tag tag-green">Confirmed</span>
+        </div>
+
+        <div class="upcoming-item" style="margin-bottom: 0;">
+          <div>
+            <strong>2:00 PM — HVAC Service</strong>
+            <div style="font-size: 12px; color: var(--text-muted);">David Wilson • System Inspection</div>
+          </div>
+          <span class="tag tag-green">Confirmed</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "appointments",
+      "Appointments & Orders",
+      "Manage bookings, reservations and orders",
+      '<button type="button" class="btn btn-primary btn-sm" onclick="alert(\'New appointment modal ready!\')">+ New Appointment</button>'
+    );
+
+    const subtabs = document.querySelectorAll("#view-switch .subtab");
+    const calendarView = document.getElementById("calendar-view");
+    const upcomingPanel = document.getElementById("upcoming-panel");
+
+    subtabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        subtabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.dataset.mode;
+        if (mode === "calendar") {
+          calendarView.style.display = "block";
+          upcomingPanel.style.display = "block";
+        } else if (mode === "list") {
+          calendarView.style.display = "none";
+          upcomingPanel.style.display = "block";
+        } else {
+          calendarView.style.display = "none";
+          upcomingPanel.style.display = "block";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

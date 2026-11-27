@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Receptionist — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .voice-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .active-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-soft);
+      color: var(--green-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ai-split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bot-showcase {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      text-align: center;
+    }
+
+    .bot-avatar {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .greeting-bubble {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 0 14px;
+    }
+
+    .waveform-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 44px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 0 16px;
+      margin-bottom: 14px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    .call-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: var(--green-text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .features-checklist {
+      text-align: left;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 10px 0 16px;
+    }
+
+    .save-status {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    @media (max-width: 980px) {
+      .ai-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <div class="voice-top-bar">
+        <div class="subtabs" style="margin-bottom: 0;">
+          <button type="button" class="subtab active">Settings</button>
+          <button type="button" class="subtab">Knowledge Base</button>
+          <button type="button" class="subtab">Call Logs</button>
+          <button type="button" class="subtab">Analytics</button>
+        </div>
+
+        <div class="active-toggle-pill">
+          <span>● Active</span>
+          <label class="switch">
+            <input type="checkbox" id="ai-active-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ai-split-grid">
+        <!-- Left Live Voice Agent Card -->
+        <div class="bot-showcase">
+          <div class="bot-avatar" aria-hidden="true">🤖</div>
+          <h3 style="font-size: 16px; font-weight: 800;">AI Voice Agent • Live Preview</h3>
+          <p style="font-size: 12px; color: var(--text-muted);">Never miss a call. Let AI handle the first contact.</p>
+
+          <div class="greeting-bubble">
+            "Hello! Thanks for calling. How can I help you today?"
+          </div>
+
+          <div class="waveform-box" aria-hidden="true">
+            <span class="wave-bar" style="height: 12px;"></span>
+            <span class="wave-bar" style="height: 24px;"></span>
+            <span class="wave-bar" style="height: 34px;"></span>
+            <span class="wave-bar" style="height: 18px;"></span>
+            <span class="wave-bar" style="height: 30px;"></span>
+            <span class="wave-bar" style="height: 22px;"></span>
+            <span class="wave-bar" style="height: 36px;"></span>
+            <span class="wave-bar" style="height: 16px;"></span>
+            <span class="wave-bar" style="height: 26px;"></span>
+            <span class="wave-bar" style="height: 14px;"></span>
+          </div>
+
+          <div class="call-timer-pill">📞 00:01:24</div>
+
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="test-call-btn">Test Call ▶</button>
+            <a href="/inbox/" class="btn btn-outline btn-sm">View Call Logs →</a>
+          </div>
+
+          <ul class="features-checklist">
+            <li>✓ Answer calls 24/7</li>
+            <li>✓ Qualify leads</li>
+            <li>✓ Book appointments</li>
+            <li>✓ Send follow-ups</li>
+          </ul>
+        </div>
+
+        <!-- Right Configuration Card -->
+        <div class="card-panel">
+          <h3>Configure Your AI Receptionist</h3>
+
+          <div class="field">
+            <label for="voice-personality">Voice Personality</label>
+            <select id="voice-personality" class="select-box">
+              <option selected>Friendly Professional</option>
+              <option>Warm &amp; Helpful</option>
+              <option>Crisp &amp; Dispatch-Ready</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="business-knowledge">Business Knowledge</label>
+            <select id="business-knowledge" class="select-box">
+              <option selected>Plumbing Services</option>
+              <option>HVAC &amp; AC Repair</option>
+              <option>Restaurants &amp; Reservations</option>
+              <option>Auto Repair &amp; Diagnostics</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="call-handling">Call Handling</label>
+            <select id="call-handling" class="select-box">
+              <option selected>Book Appointment + FAQ</option>
+              <option>Emergency Dispatch Priority</option>
+              <option>Lead Capture Only</option>
+            </select>
+          </div>
+
+          <label class="checkbox-line">
+            <input type="checkbox" id="transfer-complex" checked />
+            <span>Transfer Complex Calls to You</span>
+          </label>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <button type="button" class="btn btn-outline btn-sm" id="adv-options-btn">Advanced Options ▾</button>
+            <button type="button" class="btn btn-primary" id="save-ai-config">Save Changes</button>
+          </div>
+
+          <div class="save-status" id="ai-save-msg"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "ai-receptionist",
+      "AI Receptionist",
+      "Your 24/7 Voice Agent — answers calls, qualifies leads & books jobs"
+    );
+
+    document.getElementById("test-call-btn").addEventListener("click", () => {
+      alert("Simulated Call Connected: 'Hello! Thanks for calling. How can I help you today?'");
+    });
+
+    document.getElementById("save-ai-config").addEventListener("click", () => {
+      document.getElementById("ai-save-msg").textContent = "✓ AI Receptionist configuration saved.";
+    });
+
+    document.getElementById("adv-options-btn").addEventListener("click", () => {
+      alert("Advanced call routing, after-hours rules & SMS fallback ready.");
+    });
+  </script>
+</body>
+</html>

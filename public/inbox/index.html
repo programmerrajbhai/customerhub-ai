@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified Inbox — CustomerHub AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: 210px 300px 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .channel-col {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: var(--bg-soft);
+    }
+
+    .channel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .channel-item.active,
+    .channel-item:hover {
+      background: var(--blue-soft);
+      color: var(--blue-hover);
+    }
+
+    .quick-actions-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-actions-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .thread-col {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .thread-search {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .convo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .convo-card.active,
+    .convo-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .convo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .convo-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chat-panel {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 430px;
+    }
+
+    .chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 270px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .bubble {
+      max-width: 76%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .bubble-in {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .bubble-out {
+      background: var(--blue);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .booked-banner {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: var(--green-text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (max-width: 1080px) {
+      .inbox-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="app-sidebar" id="sidebar-mount"></aside>
+
+    <main class="app-main">
+      <header class="app-topbar" id="topbar-mount"></header>
+
+      <div class="inbox-layout">
+        <!-- Left Channels -->
+        <div class="channel-col">
+          <div class="channel-item active"><span>All</span><span>(32)</span></div>
+          <div class="channel-item"><span>Calls</span><span>(8)</span></div>
+          <div class="channel-item"><span>SMS</span><span>(10)</span></div>
+          <div class="channel-item"><span>Emails</span><span>(7)</span></div>
+          <div class="channel-item"><span>Web Chat</span><span>(4)</span></div>
+          <div class="channel-item"><span>Missed Calls</span><span>(3)</span></div>
+
+          <div class="quick-actions-box">
+            <div class="quick-actions-title">Quick Actions</div>
+            <button type="button" class="btn btn-outline btn-sm" id="quick-call-btn">📞 Call Back</button>
+            <button type="button" class="btn btn-outline btn-sm" id="quick-sms-btn">💬 Send Message</button>
+            <a href="/appointments/" class="btn btn-primary btn-sm">📅 Book Appointment</a>
+          </div>
+        </div>
+
+        <!-- Middle Thread List -->
+        <div class="thread-col">
+          <input
+            type="text"
+            id="inbox-search"
+            class="thread-search"
+            placeholder="Search messages..."
+          />
+
+          <div class="convo-card active" data-name="+1 (555) 123-4567" data-sub="Missed call • 2 min ago">
+            <div class="convo-top"><span>+1 (555) 123-4567</span><span class="tag tag-amber">Missed</span></div>
+            <div class="convo-preview">Missed call • 2 min ago</div>
+          </div>
+
+          <div class="convo-card" data-name="Sarah Johnson" data-sub="SMS • 5 min ago">
+            <div class="convo-top"><span>Sarah Johnson</span><span class="tag tag-blue">SMS</span></div>
+            <div class="convo-preview">Can you come today? • 5 min ago</div>
+          </div>
+
+          <div class="convo-card" data-name="Mike Davis" data-sub="Web Chat • 8 min ago">
+            <div class="convo-top"><span>Mike Davis</span><span class="tag tag-green">Chat</span></div>
+            <div class="convo-preview">I need a quote for HVAC</div>
+          </div>
+
+          <div class="convo-card" data-name="Amanda Wilson" data-sub="Email • 12 min ago">
+            <div class="convo-top"><span>Amanda Wilson</span><span class="tag tag-blue">Email</span></div>
+            <div class="convo-preview">Thanks! • 12 min ago</div>
+          </div>
+
+          <div class="convo-card" data-name="David Brown" data-sub="SMS • 15 min ago">
+            <div class="convo-top"><span>David Brown</span><span class="tag tag-blue">SMS</span></div>
+            <div class="convo-preview">When can you install? • 15 min ago</div>
+          </div>
+        </div>
+
+        <!-- Right Chat Thread -->
+        <div class="chat-panel">
+          <div>
+            <div class="chat-header">
+              <div>
+                <div id="active-contact" style="font-size: 15px; font-weight: 800;">+1 (555) 123-4567</div>
+                <div id="active-meta" style="font-size: 12px; color: var(--text-muted);">Missed call • 2 min ago</div>
+              </div>
+              <a href="/appointments/" class="btn btn-outline btn-sm">View Details →</a>
+            </div>
+
+            <div class="chat-stream" id="chat-stream">
+              <div class="bubble bubble-in">Hi, I need emergency plumbing service.</div>
+              <div class="bubble bubble-out">Sure! We can send a technician today. What's your address?</div>
+              <div class="booked-banner">✓ Appointment Booked Today at 2:00 PM</div>
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <input
+              type="text"
+              id="chat-input"
+              class="input-box"
+              placeholder="Type a message..."
+            />
+            <button type="button" class="btn btn-primary" id="send-btn">Send ➤</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    renderAppShell(
+      "inbox",
+      "Unified Inbox",
+      "All messages in one place — calls, SMS, email & web chat",
+      '<button type="button" class="btn btn-primary btn-sm" id="compose-top-btn">+ Compose</button>'
+    );
+
+    const convoCards = document.querySelectorAll(".convo-card");
+    const activeContact = document.getElementById("active-contact");
+    const activeMeta = document.getElementById("active-meta");
+    const chatStream = document.getElementById("chat-stream");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const inboxSearch = document.getElementById("inbox-search");
+
+    convoCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        convoCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        activeContact.textContent = card.dataset.name;
+        activeMeta.textContent = card.dataset.sub;
+      });
+    });
+
+    function appendOutgoingMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const div = document.createElement("div");
+      div.className = "bubble bubble-out";
+      div.textContent = clean;
+      chatStream.appendChild(div);
+      chatStream.scrollTop = chatStream.scrollHeight;
+    }
+
+    sendBtn.addEventListener("click", () => {
+      appendOutgoingMessage(chatInput.value);
+      chatInput.value = "";
+    });
+
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        appendOutgoingMessage(chatInput.value);
+        chatInput.value = "";
+      }
+    });
+
+    inboxSearch.addEventListener("input", () => {
+      const q = inboxSearch.value.toLowerCase().trim();
+      convoCards.forEach((card) => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+
+    document.getElementById("quick-call-btn").addEventListener("click", () => {
+      alert("Initiating callback via AI Receptionist...");
+    });
+
+    document.getElementById("quick-sms-btn").addEventListener("click", () => {
+      chatInput.focus();
+    });
+
+    document.getElementById("compose-top-btn").addEventListener("click", () => {
+      chatInput.focus();
+    });
+  </script>
+</body>
+</html>
